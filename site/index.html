@@ -196,6 +196,20 @@
   .cmd button { flex: none; padding: 8px 12px; border-radius: 8px; border: 0; background: var(--lemon); color: #23511F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 
   .closing { padding-top: var(--gap); }
+
+  /* 업데이트 내역: GitHub Releases 글을 읽어 버전별로(2026-12-02 우) */
+  .changes { padding-top: var(--gap); }
+  .changes .list { margin-top: 40px; max-width: 44em; display: grid; gap: 28px; }
+  .changes article { padding-top: 16px; border-top: 2px solid var(--line); }
+  .changes article:first-child { border-top-color: var(--lemon); }
+  .changes h3 { margin: 0; display: flex; align-items: baseline; gap: 12px; color: var(--ink); font-size: 20px; letter-spacing: -0.02em; }
+  .changes h3 .meta { font-weight: 400; }
+  .changes .now { font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--lemon); color: #23511F; }
+  .changes ul { margin: 8px 0 0; padding-left: 1.2em; }
+  .changes li + li { margin-top: 2px; }
+  .changes details { max-width: 44em; margin-top: 28px; }
+  .changes summary { cursor: pointer; color: var(--ink); font-weight: 700; }
+  .changes details .list { margin-top: 24px; }
   footer .foot {
     display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     margin-top: var(--gap); padding: 28px 0 48px; border-top: 1px solid var(--line);
@@ -286,7 +300,7 @@
     <p class="sub">과수원도 직군 띠도, 팔고 사고 만들고 채우는 걸 모두 계산해서 가장 이득인 쪽으로 해요.</p>
     <ul class="cards">
       <li><b>🍋 알맞은 때 팔기</b>과수원 창고는 5분마다 팔아 서리 맞을 틈을 줄여요. 목장 띠는 오늘·내일 시세를 보고 더 비쌀 때 팔고, 재해 예보가 뜨면 먼저 팔아요.</li>
-      <li><b>📈 가장 남는 업그레이드</b>10분마다 살 것 후보를 다시 재고 본전이 가장 빠른 것부터 사요. 직군 조건이 남았으면 그것부터 채워요.</li>
+      <li><b>📈 가장 남는 업그레이드</b>팔 때마다 살 것 후보를 다시 재고 본전이 가장 빠른 것부터 사요. 직군 조건이 남았으면 그것부터 채워요.</li>
       <li><b>🧃 가판대와 손님 주문</b>병은 재료값보다 비싸게 팔리고, 손님 주문은 그냥 팔 때보다 더 쳐 줘요. 재료가 곧 모이면 판매를 잠깐 쉬었다가 병부터 만들고 주문부터 채워요.</li>
       <li><b>🌾 직군 띠까지 2단계 운영</b>과수원을 다 키워 직군을 고르면 띠가 하나 더 생겨요. 과수원 코인과 조합 코인을 따로 셈해서 둘 다 굴려요. 목장이면 동물을 들이고, 창고를 넓혀 단계를 올리고, 일꾼과 전문 점수도 챙기고, 동물마다 시간당 얼마 버는지 재서 더 버는 동물로 칸을 바꿔요. 밭·바다 직군은 차례로 붙이고 있어요.</li>
       <li><b>📦 조합 납품과 보험</b>조합 납품 주문을 채우고, 모자란 재료는 공판장 값이 보상보다 충분히 쌀 때만 사서 채워요. 재해 보험은 다음 계절도 저절로 들게 켜 둬요.</li>
@@ -375,6 +389,13 @@
     </ol>
   </section>
 
+  <section class="wrap changes" id="changes">
+    <h2>업데이트 내역</h2>
+    <p class="meta" style="margin-top:16px">새 버전은 켜 둔 로봇이 알아서 받아요. 메뉴 &gt; 버전에서 지금 버전을 볼 수 있어요.</p>
+    <div class="list" id="change-list"><p class="meta">불러오는 중이에요…</p></div>
+    <details id="change-more" hidden><summary>이전 버전 더 보기</summary><div class="list" id="change-old"></div></details>
+  </section>
+
   <section class="wrap closing">
     <h2>농사 걱정은 접어 두세요.</h2>
     <div class="get">
@@ -400,6 +421,49 @@
     try { await navigator.clipboard.writeText(b.dataset.copyText); b.textContent = '복사했어요'; } catch { b.textContent = '직접 복사해 주세요'; }
     setTimeout(() => b.textContent = '복사', 2500);
   }));
+</script>
+<script>
+  // 업데이트 내역: 이 저장소 Releases 글(release.sh 가 지난 배포 뒤 바뀐 것을 적는다)을 버전별로 보인다.
+  // 옛 릴리스 글은 최근 다섯 줄을 겹쳐 적어서, 같은 줄은 처음 나온 버전에만 둔다. 못 읽으면 Releases 링크
+  (async () => {
+    const box = document.getElementById('change-list'), more = document.getElementById('change-more'), old = document.getElementById('change-old');
+    const REL = 'https://github.com/chikacho90/lemon-robot/releases';
+    const fail = () => { box.innerHTML = `<p class="meta">지금은 불러오지 못했어요. <a href="${REL}">GitHub에서 보기</a></p>`; };
+    let rels;
+    try {
+      const k = 'lr-releases', c = JSON.parse(sessionStorage.getItem(k) || 'null');
+      if (c && Date.now() - c.at < 10 * 60e3) rels = c.rels;
+      else {
+        const r = await fetch('https://api.github.com/repos/chikacho90/lemon-robot/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
+        if (!r.ok) return fail();
+        rels = (await r.json()).filter(x => !x.draft && !x.prerelease)
+          .map(x => ({ tag: x.tag_name, at: x.published_at, body: x.body || '' }));
+        sessionStorage.setItem(k, JSON.stringify({ at: Date.now(), rels }));
+      }
+    } catch { return fail(); }
+    if (!rels.length) return fail();
+    rels.sort((a, b) => a.at < b.at ? -1 : 1);  // 오래된 것부터 보며 겹친 줄을 지운다
+    const seen = new Set();
+    const items = rels.map(x => {
+      const lines = x.body.split('\n').map(l => l.trim()).filter(l => l.startsWith('- '))
+        .map(l => l.slice(2).trim()).filter(l => !/^(Merge |1단계: |kit: )/.test(l))  // 옛 글에 섞인 저장소 일
+        .map(l => l.replace(/^(lemondesk|lemonrobot): /, '').replace(/^레몬 로봇 Windows( 판)?: /, 'Windows: ').replace(/\s*\(#\d+\)$/, '').trim())
+        .filter(l => l && !seen.has(l) && seen.add(l));
+      const v = (x.tag.match(/^v([\d.]+)/) || [])[1] || x.tag;
+      return { v, at: new Date(x.at), lines };
+    }).reverse().reduce((a, x) => {  // 처음 며칠은 같은 번호로 여러 번 냈다: 한 칸으로 합친다
+      const p = a[a.length - 1];
+      if (p && p.v === x.v) p.lines.push(...x.lines); else a.push(x);
+      return a;
+    }, []);
+    const esc = t => t.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const day = d => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+    const card = (x, i) => `<article><h3>${esc(x.v)}${i === 0 ? ' <span class="now">최신</span>' : ''} <span class="meta">${day(x.at)}</span></h3>` +
+      `<ul>${(x.lines.length ? x.lines : ['자잘한 고침']).map(l => `<li>${esc(l)}</li>`).join('')}</ul></article>`;
+    const html = items.map(card);
+    box.innerHTML = html.slice(0, 5).join('');
+    if (html.length > 5) { old.innerHTML = html.slice(5).join(''); more.hidden = false; }
+  })();
 </script>
 </body>
 </html>
