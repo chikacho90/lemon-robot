@@ -46,7 +46,12 @@
   .hero { padding-top: clamp(56px, 10vw, 120px); }
   .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; font-weight: 700; color: var(--ink); }
   .brand img { width: 44px; height: 44px; border-radius: 10px; background: var(--lemon-soft); }
-  .brand .by { margin-left: auto; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .brand > a { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+  /* 우상단 탭: 소개 / 업데이트 내역(2026-12-02 우: 페이지를 나눔. Lemon Desk의 언어 링크 자리) */
+  .tabs { margin-left: auto; display: flex; gap: 20px; font-size: 15px; font-weight: 400; }
+  .tabs a { color: var(--muted); text-decoration: none; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current] { color: var(--ink); text-decoration: underline; }
   .lead { margin-top: 28px; max-width: 26em; }
   .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
   .download {
@@ -197,19 +202,6 @@
 
   .closing { padding-top: var(--gap); }
 
-  /* 업데이트 내역: GitHub Releases 글을 읽어 버전별로(2026-12-02 우) */
-  .changes { padding-top: var(--gap); }
-  .changes .list { margin-top: 40px; max-width: 44em; display: grid; gap: 28px; }
-  .changes article { padding-top: 16px; border-top: 2px solid var(--line); }
-  .changes article:first-child { border-top-color: var(--lemon); }
-  .changes h3 { margin: 0; display: flex; align-items: baseline; gap: 12px; color: var(--ink); font-size: 20px; letter-spacing: -0.02em; }
-  .changes h3 .meta { font-weight: 400; }
-  .changes .now { font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--lemon); color: #23511F; }
-  .changes ul { margin: 8px 0 0; padding-left: 1.2em; }
-  .changes li + li { margin-top: 2px; }
-  .changes details { max-width: 44em; margin-top: 28px; }
-  .changes summary { cursor: pointer; color: var(--ink); font-weight: 700; }
-  .changes details .list { margin-top: 24px; }
   footer .foot {
     display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     margin-top: var(--gap); padding: 28px 0 48px; border-top: 1px solid var(--line);
@@ -243,7 +235,8 @@
 <body>
 
 <header class="wrap hero">
-  <p class="brand"><img class="px" src="icon.png" width="192" height="192" alt="">레몬 로봇<span class="by">Lemon Desk 도우미</span></p>
+  <div class="brand"><a href="./"><img class="px" src="icon.png" width="192" height="192" alt="">레몬 로봇</a>
+    <nav class="tabs" aria-label="페이지"><a href="./" aria-current="page">소개</a><a href="changes/">업데이트 내역</a></nav></div>
   <h1>농사는 로봇에게,<br>나는 내 일에.</h1>
   <p class="lead">레몬 로봇은 Lemon Desk 띠 왼쪽 끝에 서서 과수원과 직군 띠를 통째로 맡아요. 언제 팔지, 무엇을 살지, 가판대에서 뭘 만들지, 조합 납품을 채울지를 <b>모두 코인으로 계산해서 가장 이득인 쪽으로</b> 골라 혼자 해요.</p>
   <ul class="chips" aria-label="하는 일">
@@ -389,13 +382,6 @@
     </ol>
   </section>
 
-  <section class="wrap changes" id="changes">
-    <h2>업데이트 내역</h2>
-    <p class="meta" style="margin-top:16px">새 버전은 켜 둔 로봇이 알아서 받아요. 메뉴 &gt; 버전에서 지금 버전을 볼 수 있어요.</p>
-    <div class="list" id="change-list"><p class="meta">불러오는 중이에요…</p></div>
-    <details id="change-more" hidden><summary>이전 버전 더 보기</summary><div class="list" id="change-old"></div></details>
-  </section>
-
   <section class="wrap closing">
     <h2>농사 걱정은 접어 두세요.</h2>
     <div class="get">
@@ -412,7 +398,7 @@
 <footer class="wrap">
   <div class="foot">
     <span>레몬 로봇은 Lemon Desk 팀이 아니라 개인이 만든 도우미예요. 게임 키는 이 Mac에만 두고 Lemon Desk 서버에만 보내요.</span>
-    <span><a href="https://lemondesk.interaction.hnine.com/">Lemon Desk</a> · <a href="https://github.com/chikacho90/lemon-robot#readme">자세한 안내</a></span>
+    <span><a href="https://lemondesk.interaction.hnine.com/">Lemon Desk</a> · <a href="changes/">업데이트 내역</a> · <a href="https://github.com/chikacho90/lemon-robot#readme">자세한 안내</a></span>
   </div>
 </footer>
 
@@ -421,49 +407,6 @@
     try { await navigator.clipboard.writeText(b.dataset.copyText); b.textContent = '복사했어요'; } catch { b.textContent = '직접 복사해 주세요'; }
     setTimeout(() => b.textContent = '복사', 2500);
   }));
-</script>
-<script>
-  // 업데이트 내역: 이 저장소 Releases 글(release.sh 가 지난 배포 뒤 바뀐 것을 적는다)을 버전별로 보인다.
-  // 옛 릴리스 글은 최근 다섯 줄을 겹쳐 적어서, 같은 줄은 처음 나온 버전에만 둔다. 못 읽으면 Releases 링크
-  (async () => {
-    const box = document.getElementById('change-list'), more = document.getElementById('change-more'), old = document.getElementById('change-old');
-    const REL = 'https://github.com/chikacho90/lemon-robot/releases';
-    const fail = () => { box.innerHTML = `<p class="meta">지금은 불러오지 못했어요. <a href="${REL}">GitHub에서 보기</a></p>`; };
-    let rels;
-    try {
-      const k = 'lr-releases', c = JSON.parse(sessionStorage.getItem(k) || 'null');
-      if (c && Date.now() - c.at < 10 * 60e3) rels = c.rels;
-      else {
-        const r = await fetch('https://api.github.com/repos/chikacho90/lemon-robot/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
-        if (!r.ok) return fail();
-        rels = (await r.json()).filter(x => !x.draft && !x.prerelease)
-          .map(x => ({ tag: x.tag_name, at: x.published_at, body: x.body || '' }));
-        sessionStorage.setItem(k, JSON.stringify({ at: Date.now(), rels }));
-      }
-    } catch { return fail(); }
-    if (!rels.length) return fail();
-    rels.sort((a, b) => a.at < b.at ? -1 : 1);  // 오래된 것부터 보며 겹친 줄을 지운다
-    const seen = new Set();
-    const items = rels.map(x => {
-      const lines = x.body.split('\n').map(l => l.trim()).filter(l => l.startsWith('- '))
-        .map(l => l.slice(2).trim()).filter(l => !/^(Merge |1단계: |kit: )/.test(l))  // 옛 글에 섞인 저장소 일
-        .map(l => l.replace(/^(lemondesk|lemonrobot): /, '').replace(/^레몬 로봇 Windows( 판)?: /, 'Windows: ').replace(/\s*\(#\d+\)$/, '').trim())
-        .filter(l => l && !seen.has(l) && seen.add(l));
-      const v = (x.tag.match(/^v([\d.]+)/) || [])[1] || x.tag;
-      return { v, at: new Date(x.at), lines };
-    }).reverse().reduce((a, x) => {  // 처음 며칠은 같은 번호로 여러 번 냈다: 한 칸으로 합친다
-      const p = a[a.length - 1];
-      if (p && p.v === x.v) p.lines.push(...x.lines); else a.push(x);
-      return a;
-    }, []);
-    const esc = t => t.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    const day = d => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
-    const card = (x, i) => `<article><h3>${esc(x.v)}${i === 0 ? ' <span class="now">최신</span>' : ''} <span class="meta">${day(x.at)}</span></h3>` +
-      `<ul>${(x.lines.length ? x.lines : ['자잘한 고침']).map(l => `<li>${esc(l)}</li>`).join('')}</ul></article>`;
-    const html = items.map(card);
-    box.innerHTML = html.slice(0, 5).join('');
-    if (html.length > 5) { old.innerHTML = html.slice(5).join(''); more.hidden = false; }
-  })();
 </script>
 </body>
 </html>
