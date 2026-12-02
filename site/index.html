@@ -104,10 +104,6 @@
     91.9% { left: 0.6%; bottom: 1.6%; opacity: 1; }
     92%, 100% { left: 0.6%; bottom: 1.6%; opacity: 0; }
   }
-  .desk .bubble {
-    position: absolute; left: 1.5%; bottom: 26%; padding: 8px 12px; border-radius: 8px; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.4;
-    background: var(--paper); color: var(--brown); border: 2px solid var(--wood); box-shadow: 0 6px 16px #4A2F1722; white-space: nowrap;
-  }
   @media (prefers-color-scheme: dark) {
     .desk { background: linear-gradient(180deg, #2B3A44, #DAEDF5 66%); }
     .desk .win { background: #23271DE6; box-shadow: 0 10px 30px #0006; }
@@ -120,27 +116,8 @@
   .feature p { margin-top: 24px; max-width: 22em; }
   .feature figure { margin: 0; display: flex; justify-content: center; padding: 40px 24px; border-radius: 14px; background: var(--lemon-soft); }
 
-  /* 로봇 창(앱 안 모습을 HTML로) */
-  .panel {
-    width: 340px; max-width: 100%; padding: 14px; border-radius: 8px; background: var(--paper); border: 3px solid var(--wood);
-    color: var(--brown); font-size: 12px; line-height: 1.45; box-shadow: 0 14px 30px #4A2F1726; font-family: ui-rounded, -apple-system, sans-serif;
-  }
-  .panel .top { display: flex; align-items: center; gap: 8px; }
-  .panel .top img { width: 30px; height: 30px; }
-  .panel .top b { display: block; font-size: 16px; font-weight: 800; }
-  .panel .top span { color: #8A6A48; font-size: 11px; }
-  .panel .fold { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: var(--lemon); border: 1.5px solid var(--wood); color: #4A2F17; font-size: 11px; font-weight: 600; }
-  .panel h3 { margin: 14px 0 5px; font-size: 12px; font-weight: 800; color: var(--wood); }
-  .panel .step { padding: 9px; border-radius: 6px; background: var(--card); border: 1px solid #9A623366; margin-top: 6px; }
-  .panel .step.now { background: #F7D44A59; border: 2px solid #9A6233E6; }
-  .panel .step small { display: block; font-size: 11px; font-weight: 600; color: #8A6A48; }
-  .panel .step.now small { color: #4E8A2E; }
-  .panel .step .t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 13px; }
-  .panel .step.now .t { font-size: 15px; }
-  .panel .step .t i { font-style: normal; font-weight: 400; font-size: 11px; color: #8A6A48; }
-  .panel .step p { margin-top: 2px; font-size: 11px; opacity: .85; }
-  .panel ul { margin: 0; padding: 0; list-style: none; }
-  .panel li.s { font-size: 10px; color: #8A6A48; }
+  /* 로봇 창: 앱이 그린 실제 화면(lemonrobot --render, 밝은·어두운 두 장) */
+  .shot { display: block; width: 340px; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 30px #4A2F1726; }
 
   .sprite { width: 144px; aspect-ratio: 48 / 70; background-size: 800% 100%; image-rendering: pixelated; animation: f8 1s steps(8) infinite; }
   .sprite.work { background-image: url(robot-work.png); }
@@ -162,17 +139,6 @@
   .cards { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .cards li { padding: 24px; border-radius: 14px; background: var(--lemon-soft); font-size: 16px; line-height: 1.65; }
   .cards b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 8px; }
-
-  /* 창고 예시 추가 */
-  .panel .step.off { opacity: .6; }
-  .panel .step.off small { color: #A0522D; }
-  .panel .band { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 0; padding: 7px 10px; border-radius: 6px; border: 1.5px solid var(--wood); font-size: 11px; color: #4A2F17; }
-  .panel .band b { font-size: 14px; }
-  .panel .band.orchard { background: #F7D44A; }
-  .panel .band.ranch { background: #CFE6F5; }
-  .panel .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .panel .stats span { padding: 7px 9px; border-radius: 6px; background: var(--card); border: 1px solid #9A623366; font-weight: 700; }
-  .panel .stats small { display: block; font-size: 10px; font-weight: 600; color: #8A6A48; }
 
   /* 펫: 그림 한 장에 8칸, 2배로 */
   .pets { align-items: flex-end !important; gap: 16px; padding: 72px 16px 34px !important; background: linear-gradient(0deg, #B7D98F 0 30px, #CDE7B4 30px 40px, var(--lemon-soft) 40px) !important; }
@@ -221,14 +187,12 @@
     .desk .w1 { width: 70%; } .desk .w2 { left: 38%; width: 56%; }
     .desk .strip { width: auto; height: 96px; max-width: none; }
     .bot { width: 44px; }
-    .desk .bubble { display: none; }
     .promise ul { grid-template-columns: 1fr; }
     .cards { grid-template-columns: 1fr; }
     .pets { gap: 10px; padding: 56px 8px 34px !important; }
     .pet { width: calc(var(--w) * 1px); }
     .sprite { width: 96px; }
     .feature figure { padding: 24px 12px; }
-    .panel { width: 100%; }
   }
 </style>
 </head>
@@ -257,7 +221,6 @@
   <div class="win w2" aria-hidden="true"><i></i><b></b><b class="s"></b><b></b></div>
   <div class="ground" aria-hidden="true"></div>
   <video class="strip" src="https://lemondesk.interaction.hnine.com/hero-strip.mp4?v=1" poster="https://lemondesk.interaction.hnine.com/hero-strip.webp?v=1" width="1240" height="144" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-  <div class="bubble" aria-hidden="true">지금: 4번 칸 유자 → 레드향</div>
   <div class="bot idle" aria-hidden="true"></div>
   <div class="bot drone" aria-hidden="true"></div>
 </div>
@@ -274,17 +237,14 @@
     <div>
       <p class="kicker">핵심</p>
       <h2>뭐든 하기 전에<br>먼저 계산해요</h2>
-      <p>바꿔 심기, 땅 넓히기, 새 나무 해금, 일꾼 레벨업, 가판대 레벨까지 살 수 있는 걸 전부 늘어놓고 <b>몇 시간이면 본전을 뽑는지</b> 같은 자로 재요. 개간·자라는 시간까지 넣어서요. 그중 가장 빨리 돈이 되는 것부터 사고, 본전이 너무 먼 건 사지 않아요.</p>
-      <p>값은 게임이 알려 주는 지금 값을 쓰고, 수확 속도는 게임 예측에 맞춰 스스로 고쳐요. 게임이 업데이트돼 계산이 안 맞으면 알아채고 사기를 멈춰요. 팔기는 계속해요.</p>
+      <p>바꿔 심기, 땅 넓히기, 새 나무 해금, 일꾼 레벨업과 한 명 더, 가판대 레벨까지 살 수 있는 걸 전부 늘어놓고 <b>몇 시간이면 본전을 뽑는지</b> 같은 자로 재요. 개간·자라는 시간까지 넣어서요. 그중 가장 빨리 돈이 되는 것부터 사요. 코인이 모자라면 본전이 비슷한 것 중 지금 살 수 있는 걸 먼저 사고, 아니면 모아 뒀다가 사요.</p>
+      <p>값은 게임이 알려 주는 지금 값을 쓰고, 수확 속도는 게임 예측에 맞춰 스스로 고쳐요. 게임이 업데이트돼 계산이 안 맞으면 알아채고 사기를 멈춘 뒤 로봇 창에 알려요. 팔기는 계속해요.</p>
     </div>
     <figure>
-      <div class="panel" aria-label="살 것 후보를 본전 시간 순으로 늘어놓은 예시">
-        <div class="top"><img class="px" src="icon.png" alt=""><div><b>살 것 후보</b><span>코인 1,640,000 · 본전 빠른 순</span></div></div>
-        <div class="step now"><small>지금 삼 · 본전 1.8시간</small><div class="t">수확 일꾼 레벨업<i>210,000</i></div><p>나무가 열매를 단 채 기다려요. 일꾼이 막는 자리예요.</p></div>
-        <div class="step"><small>그다음 · 본전 5.7시간</small><div class="t">빈 칸에 달빛 레몬 심기<i>153,600</i></div><p>12시간 기준 가장 남는 나무예요.</p></div>
-        <div class="step"><small>그다음 · 본전 6.5시간</small><div class="t">땅 한 칸 넓히기<i>20,000</i></div><p>개간과 자라는 시간까지 넣었어요.</p></div>
-        <div class="step off"><small>안 삼 · 본전 40일</small><div class="t">심기 일꾼 레벨업<i>50,000,000</i></div><p>비싼 것보다 빨리 버는 것부터.</p></div>
-      </div>
+      <picture>
+        <source srcset="shots/plan-core-dark.png" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="shots/plan-core.png" width="340" height="440" loading="lazy" alt="레몬 로봇 창의 과수원 할 일: 지금 수확 일꾼 레벨업(본전 1.8시간), 그다음 빈 칸에 달빛 레몬 심기, 땅 26칸으로 넓히기">
+      </picture>
     </figure>
   </section>
 
@@ -292,37 +252,26 @@
     <h2>띠 위 일은 다 맡겨요</h2>
     <p class="sub">과수원도 직군 띠도, 팔고 사고 만들고 채우는 걸 모두 계산해서 가장 이득인 쪽으로 해요.</p>
     <ul class="cards">
-      <li><b>🍋 알맞은 때 팔기</b>과수원 창고는 5분마다 팔아 서리 맞을 틈을 줄여요. 목장 띠는 오늘·내일 시세를 보고 더 비쌀 때 팔고, 재해 예보가 뜨면 먼저 팔아요.</li>
-      <li><b>📈 가장 남는 업그레이드</b>팔 때마다 살 것 후보를 다시 재고 본전이 가장 빠른 것부터 사요. 직군 조건이 남았으면 그것부터 채워요.</li>
+      <li><b>🍋 알맞은 때 팔기</b>과수원 창고는 5분마다(메뉴에서 1~30분) 팔아 서리 맞을 틈을 줄여요. 목장 띠는 오늘·내일 시세를 보고 더 비쌀 때 팔고, 재해 예보가 뜨면 먼저 팔아요.</li>
+      <li><b>📈 가장 남는 업그레이드</b>팔 때마다 살 것 후보를 다시 재고 본전이 가장 빠른 것부터 사요. 직군 조건이 남았으면 그것부터 채우고, 무지개 레몬을 여는 도감 20종도 심어 채워요.</li>
       <li><b>🧃 가판대와 손님 주문</b>병은 재료값보다 비싸게 팔리고, 손님 주문은 그냥 팔 때보다 더 쳐 줘요. 재료가 곧 모이면 판매를 잠깐 쉬었다가 병부터 만들고 주문부터 채워요.</li>
-      <li><b>🌾 직군 띠까지 2단계 운영</b>과수원을 다 키워 직군을 고르면 띠가 하나 더 생겨요. 과수원 코인과 조합 코인을 따로 셈해서 둘 다 굴려요. 목장이면 동물을 들이고, 창고를 넓혀 단계를 올리고, 일꾼과 전문 점수도 챙기고, 동물마다 시간당 얼마 버는지 재서 더 버는 동물로 칸을 바꿔요. 밭·바다 직군은 차례로 붙이고 있어요.</li>
+      <li><b>🌾 직군 띠까지 2단계 운영</b>과수원을 다 키워 직군을 고르면 띠가 하나 더 생겨요. 과수원 코인과 조합 코인을 따로 셈해서 둘 다 굴려요. 목장이면 동물을 들이고, 창고를 넓혀 단계를 올리고, 일꾼과 전문 점수도 챙기고, 새 동물은 한 칸만 바꿔 시간당 얼마 버는지 재 보고, 더 버는 동물로 칸을 바꿔요. 밭·바다 직군도 같은 방식으로 팔고 사요.</li>
       <li><b>📦 조합 납품과 보험</b>조합 납품 주문을 채우고, 모자란 재료는 공판장 값이 보상보다 충분히 쌀 때만 사서 채워요. 재해 보험은 다음 계절도 저절로 들게 켜 둬요.</li>
-      <li><b>🤝 이웃 챙기기</b>이웃마다 오전·오후 물을 주고, 하루 한 번 창고에 가장 많은 과일을 선물해요. 내 수입이 줄어드는 일꾼 출장은 안 보내요.</li>
+      <li><b>🤝 이웃과 밭 챙기기</b>이웃마다 오전·오후 물을 주고, 하루 한 번 창고에 가장 많은 과일을 선물해요. 잡초가 나면 뽑고, 선배가 보낸 묘목은 빈 칸에 먼저 심어요. 내 수입이 줄어드는 일꾼 출장은 안 보내요.</li>
     </ul>
   </section>
 
   <section class="wrap feature">
     <div>
       <h2>마우스를 올리면<br>과수원과 직군 띠가 한눈에</h2>
-      <p>지금 할 일과 그다음 할 일, 본전까지 얼마나 걸리는지, 왜 그걸 골랐는지 내비처럼 알려 줘요. 가판대에서 뭘 만드는 중인지, 오늘과 이번 주에 얼마를 벌고 썼는지, 최근에 한 일까지 보여요.</p>
-      <p>과수원과 직군 띠(목장 등)를 나눠서 보여 주고, 지금 띠에 보이는 쪽을 위에 올려요. 로봇을 누르면 관리 창이 바로 열려요.</p>
+      <p>지금 할 일과 그다음 할 일, 언제 하는지, 본전까지 얼마나 걸리는지, 왜 그걸 골랐는지 내비처럼 알려 줘요. 가판대에서 뭘 만드는 중인지, 오늘 얼마를 벌고 썼는지, 게임처럼 이번 주 기록, 최근에 한 일까지 보여요.</p>
+      <p>과수원과 직군 띠(목장 등)를 나눠서 보여 주고, 지금 띠에 보이는 쪽을 위에 올려요. 로봇을 누르면 메뉴가 열려요. 과수원 관리 창 열기, 설정, 펫, 피드백 남기기가 여기 있어요. 새 버전이 나오면 로봇 머리 위에 느낌표가 떠요.</p>
     </div>
     <figure>
-      <div class="panel" aria-label="레몬 로봇 창 예시: 과수원과 목장 띠로 나뉜 요약">
-        <div class="top"><img class="px" src="icon.png" alt=""><div><b>레몬 로봇</b><span>코인 16,476,866 · 시간당 약 6,879,385<br>조합 코인 465 · 시간당 약 150</span></div></div>
-        <p class="band orchard"><b>과수원</b><span>지금 띠에 보이는 쪽</span></p>
-        <h3>할 일</h3>
-        <div class="step now"><small>지금 · 약 2.5시간 뒤</small><div class="t">11번 칸 천혜향 → 불수감<i>32,768,000</i></div><p>본전 11.2일 · 수입이 분당 2,114 늘어요.</p></div>
-        <h3>가판대</h3>
-        <div class="step"><small>지금 · 11분 남음</small><div class="t">마멀레이드 만드는 중</div><p>손님 주문 레모네이드 1병 · 2.5시간 뒤 떠나요.</p></div>
-        <h3>오늘</h3>
-        <div class="stats"><span><small>번 돈</small>7,097만 · 27번</span><span><small>쓴 돈</small>6,400만 · 1개</span></div>
-        <p class="band ranch"><b>목장</b></p>
-        <h3>할 일</h3>
-        <div class="step"><small>팔기 · 기다리는 중</small><div class="t">창고 215/759<i>오늘 110%</i></div><p>내일 100%. 창고 절반이 차거나 자정 전에 팔아요.</p></div>
-        <h3>최근 한 일</h3>
-        <ul><li class="s">11:53 5·6번 칸에 오리 (조합 코인 696)</li><li class="s">11:48 창고 넓히기 5단계 (2,833)</li><li class="s">10:20 팔았음 +389 (시세 110%)</li></ul>
-      </div>
+      <picture>
+        <source srcset="shots/plan-hover-dark.png" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="shots/plan-hover.png" width="340" height="850" loading="lazy" alt="레몬 로봇 창: 위에 과수원(할 일 두 개, 가판대, 오늘, 이번 주 기록, 최근 한 일), 아래에 목장(새 동물 시험 중, 오늘)">
+      </picture>
     </figure>
   </section>
 
@@ -355,8 +304,8 @@
     <ul>
       <li><b>화면을 안 건드려요</b>게임의 'AI 연결'로만 일해요. 마우스를 뺏거나 창을 띄우지 않아요.</li>
       <li><b>허용 창 없음</b>손쉬운 사용, 다른 앱의 데이터 접근 같은 권한을 묻지 않아요.</li>
-      <li><b>알아서 업데이트</b>고쳐지면 몇 시간 안에 조용히 바뀌어요. 서명을 확인한 것만 받아요.</li>
-      <li><b>언제든 쉬기</b>로봇 오른쪽 클릭으로 한 시간 쉬기, 사기 끄기, 끝내기. 서리 보내기는 기본 꺼짐이에요.</li>
+      <li><b>알아서 업데이트</b>한 시간마다 확인해서 고쳐지면 조용히 바뀌어요. 서명을 확인한 것만 받아요.</li>
+      <li><b>언제든 쉬기</b>로봇을 눌러 한 시간 쉬기, 끝내기. 사기·이웃·서리 보내기는 설정에서 하나씩 켜고 꺼요. 서리 보내기는 기본 꺼짐이에요.</li>
     </ul>
   </section>
 
@@ -391,13 +340,13 @@
       </div>
       <p class="meta">DMG를 열고 Lemon Robot을 응용 프로그램으로 끌어 놓으면 끝이에요.</p>
     </div>
-    <p class="meta" style="margin-top:16px">Mac이 잠들면 쉬어요. 화면만 꺼진 건 괜찮아요.</p>
+    <p class="meta" style="margin-top:16px">컴퓨터가 잠들면 쉬어요. 화면만 꺼진 건 괜찮아요.</p>
   </section>
 </main>
 
 <footer class="wrap">
   <div class="foot">
-    <span>레몬 로봇은 Lemon Desk 팀이 아니라 개인이 만든 도우미예요. 게임 키는 이 Mac에만 두고 Lemon Desk 서버에만 보내요.</span>
+    <span>레몬 로봇은 Lemon Desk 팀이 아니라 개인이 만든 도우미예요. 게임 키는 이 컴퓨터에만 두고 Lemon Desk 서버에만 보내요.</span>
     <span><a href="https://lemondesk.interaction.hnine.com/">Lemon Desk</a> · <a href="changes/">업데이트 내역</a> · <a href="https://github.com/chikacho90/lemon-robot#readme">자세한 안내</a></span>
   </div>
 </footer>
