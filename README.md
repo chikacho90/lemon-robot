@@ -49,7 +49,7 @@ Windows는 [소개 페이지](https://lemonrobot.interaction.hnine.com/#windows)
 
 <!--sec:readme-use-->
 - 로봇에 마우스 올리기: 과수원과 직군 띠의 할 일·오늘·이번 주 기록 보기
-- 로봇 누르기(오른쪽 클릭도 같음): 메뉴. 과수원 관리 창 열기, 한 시간 쉬기, 설정, 펫, 피드백 남기기, 버전, 업데이트 확인, 업데이트 내역(이 사이트의 [업데이트 내역](https://lemonrobot.interaction.hnine.com/changes/) 열기), 끝내기
+- 로봇 누르기(오른쪽 클릭도 같음): 메뉴. 과수원 관리 창 열기, 띠에 보이기(관리 창 없이 과수원·목장 바꾸기), 한 시간 쉬기, 설정, 펫, 피드백 남기기, 버전, 업데이트 확인, 업데이트 내역(이 사이트의 [업데이트 내역](https://lemonrobot.interaction.hnine.com/changes/) 열기), 끝내기
 - 설정: 팔기·사기·업데이트 간격(<!--fact:every_min-->1<!--/fact-->~<!--fact:every_max-->30<!--/fact-->분, 기본 <!--fact:every_default-->10<!--/fact-->분), 업그레이드 알아서 사기, 자동 서리 보내기(기본 <!--fact:raid_default-->꺼짐<!--/fact-->), 이웃 물 주기·선물, 게임이 꺼지면 다시 켜기, 자랑 알아서 올리기, 새 버전 알아서 받기, 로그인할 때 켜기, 기록 폴더 열기
 <!--/sec:readme-use-->
 
